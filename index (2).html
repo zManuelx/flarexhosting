@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlarexHosting • Discord Bots, SA-MP & Minecraft</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #09090b;
+      color: #f4f4f5;
+      overflow-x: hidden;
+    }
+    .glass {
+      background: rgba(24, 24, 27, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .plan-card {
+      background: linear-gradient(180deg, rgba(24, 24, 27, 0.92), rgba(14, 14, 17, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .plan-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(249, 115, 22, 0.5);
+      box-shadow: 0 18px 40px -16px rgba(249, 115, 22, 0.28);
+    }
+    .plan-card-featured {
+      border-color: rgba(249, 115, 22, 0.55);
+      background: linear-gradient(180deg, rgba(41, 24, 14, 0.55), rgba(14, 14, 17, 0.98));
+      box-shadow: 0 16px 38px -18px rgba(249, 115, 22, 0.35);
+    }
+    .page-section {
+      animation: fadeUp 0.28s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+
+  <!-- Fallback temprano para el logo y medios -->
+  <script>
+    window.handleLogoFallback = function (imgEl) {
+      try {
+        if (!imgEl || imgEl.dataset.fallbackApplied) return;
+        imgEl.dataset.fallbackApplied = '1';
+        imgEl.classList.add('hidden');
+        const svgEl = imgEl.parentElement ? imgEl.parentElement.querySelector('.logo-fallback') : null;
+        if (svgEl) svgEl.classList.remove('hidden');
+      } catch (_) {}
+    };
+
+    window.handleMediaFallback = function (imgEl) {
+      try {
+        if (!imgEl || imgEl.dataset.fallbackApplied) return;
+        imgEl.dataset.fallbackApplied = '1';
+        imgEl.classList.add('hidden');
+        const parent = imgEl.parentElement;
+        if (!parent) return;
+        const fb = parent.querySelector('.media-fallback');
+        if (fb) fb.classList.remove('hidden');
+      } catch (_) {}
+    };
+
+    window.verifyMediaAssets = function () {
+      try {
+        document.querySelectorAll('img').forEach((imgEl) => {
+          if (imgEl.complete && imgEl.naturalWidth === 0) {
+            if (imgEl.classList.contains('logo-img')) {
+              window.handleLogoFallback(imgEl);
+            } else {
+              window.handleMediaFallback(imgEl);
+            }
+          }
+        });
+      } catch (_) {}
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-zinc-950 text-zinc-100 antialiased selection:bg-orange-500/30 selection:text-orange-200">
+  <!-- Orbes de luz de fondo -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute -top-40 -left-40 h-96 w-96 rounded-full bg-orange-600/15 blur-3xl"></div>
+    <div class="absolute top-1/3 -right-40 h-96 w-96 rounded-full bg-amber-500/10 blur-3xl"></div>
+    <div class="absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-orange-500/10 blur-3xl"></div>
+  </div>
+
+  <!-- Navegación -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-zinc-950/80 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <button onclick="showSection('inicio')" class="flex items-center gap-3 text-left group">
+        <div class="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-orange-500/30 bg-zinc-900 shadow-lg shadow-orange-500/10">
+          <img
+            src="https://cdn.discordapp.com/attachments/1280599631285190818/1586276162609618964/Gemini_Generated_Image_575f2ca912273f2a.jpg?ex=6b30b64c&is=6b2f64cc&hm=44e09dbe0d3473c39a87a4b69e12df292f23e841462925acf74d3e84b3f60dd3&"
+            alt="FlarexHosting"
+            class="logo-img h-full w-full object-cover"
+            onerror="handleLogoFallback(this)"
+          />
+          <svg class="logo-fallback hidden h-5 w-5 text-orange-400" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.5 2C11.2 5.2 9 7.3 9 10.6c0 1.9 1.2 3.4 3 3.4 2.1 0 3.5-1.7 3.5-4 0-1.2-.3-2.5-.9-3.7 2.2 1.8 3.9 4.5 3.9 7.5 0 4.5-3.4 8.2-7.5 8.2S3.5 18.3 3.5 13.8C3.5 8.7 7.6 5.1 12.5 2z" />
+          </svg>
+        </div>
+        <span class="text-sm font-black tracking-tight text-white group-hover:text-orange-400 transition">FlarexHosting</span>
+      </button>
+
+      <div class="hidden sm:flex items-center gap-2 shrink-0">
+        <a href="https://panel.flarexhosting.xyz" target="_blank" rel="noopener noreferrer" class="inline-flex rounded-xl border border-white/10 bg-zinc-900 px-4 py-2 text-sm font-bold text-zinc-100 hover:border-orange-500/50 hover:text-orange-400 transition whitespace-nowrap shrink-0">
+          Panel
+        </a>
+        <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="inline-flex rounded-xl bg-orange-500 px-4 py-2 text-sm font-bold text-zinc-950 shadow-lg shadow-orange-500/20 hover:bg-orange-400 transition whitespace-nowrap shrink-0">
+          Discord
+        </a>
+      </div>
+
+      <button
+        id="mobileMenuBtn"
+        type="button"
+        onclick="toggleMobileMenu()"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        class="inline-flex md:hidden items-center justify-center rounded-xl border border-white/10 bg-zinc-900 p-2.5 text-zinc-200 hover:border-orange-500/50 hover:text-orange-400 transition shrink-0"
+      >
+        <svg id="menuIconOpen" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menuIconClose" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Menú hamburguesa desplegable en móviles -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-zinc-950/95 px-4 py-3 space-y-1.5">
+      <button data-nav="inicio" onclick="showSection('inicio'); closeMobileMenu();" class="nav-btn w-full text-left rounded-xl px-3.5 py-2.5 text-sm transition">Inicio</button>
+      <button data-nav="bots" onclick="showSection('bots'); closeMobileMenu();" class="nav-btn w-full text-left rounded-xl px-3.5 py-2.5 text-sm transition">Discord Bots</button>
+      <button data-nav="samp" onclick="showSection('samp'); closeMobileMenu();" class="nav-btn w-full text-left rounded-xl px-3.5 py-2.5 text-sm transition">SA-MP</button>
+      <button data-nav="minecraft" onclick="showSection('minecraft'); closeMobileMenu();" class="nav-btn w-full text-left rounded-xl px-3.5 py-2.5 text-sm transition">Minecraft</button>
+      <div class="mt-2 grid grid-cols-2 gap-2">
+        <a href="https://panel.flarexhosting.xyz" target="_blank" rel="noopener noreferrer" class="block w-full rounded-xl border border-white/10 bg-zinc-900 px-3.5 py-2.5 text-center text-sm font-bold text-zinc-100 hover:border-orange-500/50 hover:text-orange-400 transition">
+          Panel
+        </a>
+        <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="block w-full rounded-xl bg-orange-500 px-3.5 py-2.5 text-center text-sm font-bold text-zinc-950 hover:bg-orange-400 transition">
+          Discord
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+    <!-- ==================== SECCIÓN INICIO ==================== -->
+    <section id="section-inicio" class="page-section space-y-16">
+      <!-- Hero -->
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-3.5 py-1 text-xs font-semibold text-orange-300">
+            <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Servidores activos 24/7 con protección Anti-DDoS
+          </div>
+
+          <h1 class="text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl leading-tight">
+            Potencia real para tu <span class="bg-gradient-to-r from-orange-400 via-amber-300 to-orange-500 bg-clip-text text-transparent">comunidad y servidor</span>
+          </h1>
+
+          <p class="max-w-xl text-base sm:text-lg text-zinc-400 leading-relaxed">
+            Alojamiento rápido, estable y accesible para <strong class="text-zinc-200">Discord Bots</strong>, <strong class="text-zinc-200">SA-MP</strong> y <strong class="text-zinc-200">Minecraft</strong>. Hardware de alto rendimiento, discos NVMe y soporte directo por Discord.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-1">
+            <button
+              onclick="document.getElementById('servicios-grid')?.scrollIntoView({ behavior: 'smooth' })"
+              class="rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-7 py-3.5 text-sm font-extrabold uppercase tracking-wide text-zinc-950 shadow-lg shadow-orange-500/25 hover:from-orange-400 hover:to-amber-400 transition"
+            >
+              desplegar
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+            <div class="glass rounded-xl p-3">
+              <p class="text-lg font-black text-white">99.9%</p>
+              <p class="text-xs text-zinc-400">Uptime</p>
+            </div>
+            <div class="glass rounded-xl p-3">
+              <p class="text-lg font-black text-white">24/7</p>
+              <p class="text-xs text-zinc-400">Soporte</p>
+            </div>
+            <div class="glass rounded-xl p-3">
+              <p class="text-lg font-black text-white">DDR5</p>
+              <p class="text-xs text-zinc-400">Memoria RAM</p>
+            </div>
+            <div class="glass rounded-xl p-3">
+              <p class="text-lg font-black text-white">NVMe</p>
+              <p class="text-xs text-zinc-400">Almacenamiento</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="glass rounded-3xl p-6 shadow-2xl shadow-black/50 space-y-5">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-orange-400">Infraestructura</p>
+                <h2 class="text-xl font-extrabold text-white">Panel optimizado</h2>
+              </div>
+              <span class="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 text-xs font-bold text-emerald-300">Operativo</span>
+            </div>
+            <ul class="space-y-3 text-sm text-zinc-300">
+              <li class="flex items-center justify-between rounded-xl bg-white/5 px-3.5 py-2.5">
+                <span>Procesadores</span>
+                <strong class="text-white">Ryzen 9</strong>
+              </li>
+              <li class="flex items-center justify-between rounded-xl bg-white/5 px-3.5 py-2.5">
+                <span>Protección</span>
+                <strong class="text-emerald-400">Anti-DDoS incluida</strong>
+              </li>
+              <li class="flex items-center justify-between rounded-xl bg-white/5 px-3.5 py-2.5">
+                <span>Activación</span>
+                <strong class="text-white">Por ticket en Discord</strong>
+              </li>
+              <li class="flex items-center justify-between rounded-xl bg-white/5 px-3.5 py-2.5">
+                <span>Bases de datos</span>
+                <strong class="text-white">MySQL de baja latencia</strong>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Casillas de Servicios -->
+      <div id="servicios-grid" class="scroll-mt-24 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-orange-400">Catálogo</p>
+            <h2 class="text-2xl sm:text-3xl font-black text-white">Nuestros Servicios</h2>
+          </div>
+          <p class="text-sm text-zinc-400">Selecciona una categoría para ver todos sus planes.</p>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-3">
+          <!-- Discord Bot Hosting -->
+          <button onclick="showSection('bots')" class="group text-left glass rounded-3xl overflow-hidden hover:border-orange-500/50 transition flex flex-col justify-between">
+            <div>
+              <div class="relative h-44 w-full overflow-hidden bg-zinc-900">
+                <img
+                  src="https://user-images.githubusercontent.com/91646027/228579372-2368c93c-9158-4c44-8bc1-864f650a8bef.jpg"
+                  alt="Discord Bot Hosting"
+                  class="h-full w-full object-cover group-hover:scale-105 transition duration-500"
+                  onerror="handleMediaFallback(this)"
+                />
+                <div class="media-fallback hidden absolute inset-0 flex items-center justify-center bg-gradient-to-br from-indigo-600/40 to-zinc-900">
+                  <svg class="h-14 w-14 text-indigo-300" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
+                  </svg>
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent"></div>
+                <div class="absolute bottom-3 left-4 flex items-center gap-2">
+                  <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-500/90 text-white shadow">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
+                    </svg>
+                  </span>
+                  <span class="rounded-full bg-zinc-950/80 px-2.5 py-0.5 text-[11px] font-bold text-indigo-300 border border-indigo-500/30">4 Planes</span>
+                </div>
+              </div>
+              <div class="p-5">
+                <h3 class="text-xl font-extrabold text-white group-hover:text-orange-400 transition">Discord Bot Hosting</h3>
+                <p class="mt-2 text-sm text-zinc-400">Compatible con Node.js, Python y Java. Ideal para moderación, tickets, música y economía.</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between border-t border-white/5 px-5 py-3.5 text-sm">
+              <span class="font-bold text-orange-400">Desde $1.00 /mes</span>
+              <span class="font-semibold text-zinc-300 group-hover:translate-x-1 transition">Ver planes →</span>
+            </div>
+          </button>
+
+          <!-- SA-MP Hosting -->
+          <button onclick="showSection('samp')" class="group text-left glass rounded-3xl overflow-hidden hover:border-orange-500/50 transition flex flex-col justify-between">
+            <div>
+              <div class="relative h-44 w-full overflow-hidden bg-zinc-900">
+                <img
+                  src="https://cdn.discordapp.com/attachments/1280599631285190818/1586282043606573150/image0.jpg?ex=6b30bbc6&is=6b2f6a46&hm=d7d3cfa753c8536ea1715ab655ba709163bc9ea2868995c9b9847677e9cec025&"
+                  alt="SA-MP Hosting"
+                  class="h-full w-full object-cover group-hover:scale-105 transition duration-500"
+                  onerror="handleMediaFallback(this)"
+                />
+                <div class="media-fallback hidden absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-orange-600/35 via-zinc-900 to-zinc-950 px-4 text-center">
+                  <span class="inline-block rounded-xl border border-orange-500/40 bg-orange-500/15 px-4 py-1.5 text-2xl font-black tracking-wider text-orange-300">SA-MP</span>
+                  <p class="mt-2 text-xs font-medium text-zinc-400">Roleplay • Freeroam • DM</p>
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent"></div>
+                <div class="absolute bottom-3 left-4 flex items-center gap-2">
+                  <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-500/90 text-zinc-950 font-black text-xs shadow">MP</span>
+                  <span class="rounded-full bg-zinc-950/80 px-2.5 py-0.5 text-[11px] font-bold text-orange-300 border border-orange-500/30">4 Planes</span>
+                </div>
+              </div>
+              <div class="p-5">
+                <h3 class="text-xl font-extrabold text-white group-hover:text-orange-400 transition">SA-MP Hosting</h3>
+                <p class="mt-2 text-sm text-zinc-400">Baja latencia, protección Anti-DDoS y recursos estables para tu servidor de Roleplay.</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between border-t border-white/5 px-5 py-3.5 text-sm">
+              <span class="font-bold text-orange-400">Desde $1.00</span>
+              <span class="font-semibold text-zinc-300 group-hover:translate-x-1 transition whitespace-nowrap">Ver →</span>
+            </div>
+          </button>
+
+          <!-- Minecraft Hosting -->
+          <button onclick="showSection('minecraft')" class="group text-left glass rounded-3xl overflow-hidden hover:border-orange-500/50 transition flex flex-col justify-between">
+            <div>
+              <div class="relative h-44 w-full overflow-hidden bg-zinc-900">
+                <img
+                  src="https://i.pinimg.com/originals/29/a0/b4/29a0b495840516b71597e6674fe72256.jpg"
+                  alt="Minecraft Hosting"
+                  class="h-full w-full object-cover group-hover:scale-105 transition duration-500"
+                  onerror="handleMediaFallback(this)"
+                />
+                <div class="media-fallback hidden absolute inset-0 flex items-center justify-center bg-gradient-to-br from-emerald-600/30 to-zinc-900">
+                  <span class="text-2xl font-black text-emerald-300">MINECRAFT</span>
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent"></div>
+                <div class="absolute bottom-3 left-4 flex items-center gap-2">
+                  <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/90 text-zinc-950 font-black text-xs shadow">MC</span>
+                  <span class="rounded-full bg-zinc-950/80 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300 border border-emerald-500/30">6 Planes</span>
+                </div>
+              </div>
+              <div class="p-5">
+                <h3 class="text-xl font-extrabold text-white group-hover:text-orange-400 transition">Minecraft Hosting</h3>
+                <p class="mt-2 text-sm text-zinc-400">Java & Bedrock listos para Survival, SMP, Plugins y Mods con máximo rendimiento.</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between border-t border-white/5 px-5 py-3.5 text-sm">
+              <span class="font-bold text-orange-400">Desde $1.50</span>
+              <span class="font-semibold text-zinc-300 group-hover:translate-x-1 transition whitespace-nowrap">Ver →</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- ¿Cómo activar tu servidor? -->
+      <div class="space-y-6">
+        <div class="text-center max-w-2xl mx-auto">
+          <p class="text-xs font-bold uppercase tracking-widest text-orange-400">Proceso sencillo</p>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-black text-white">¿Cómo activar tu servidor?</h2>
+        </div>
+        <div class="grid gap-5 md:grid-cols-3">
+          <div class="glass rounded-2xl p-6 space-y-2">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-orange-500/20 text-sm font-black text-orange-400">1</span>
+            <h3 class="text-lg font-bold text-white">Elige tu plan</h3>
+            <p class="text-sm text-zinc-400">Selecciona la categoría que necesitas y pulsa el botón <strong class="text-zinc-200">Comprar</strong>.</p>
+          </div>
+          <div class="glass rounded-2xl p-6 space-y-2">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-orange-500/20 text-sm font-black text-orange-400">2</span>
+            <h3 class="text-lg font-bold text-white">Copia el mensaje</h3>
+            <p class="text-sm text-zinc-400">Se abrirá un cuadro con el resumen listo para copiar y pegar en nuestro Discord.</p>
+          </div>
+          <div class="glass rounded-2xl p-6 space-y-2">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-orange-500/20 text-sm font-black text-orange-400">3</span>
+            <h3 class="text-lg font-bold text-white">Recibe tus accesos</h3>
+            <p class="text-sm text-zinc-400">Confirmamos tu pago y te entregamos tu panel de control listo para usar.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Métodos de pago & FAQ -->
+      <div class="grid gap-6 lg:grid-cols-2">
+        <div class="glass rounded-3xl p-6 space-y-4">
+          <h3 class="text-xl font-extrabold text-white">Métodos de pago</h3>
+          <p class="text-sm text-zinc-400">Aceptamos múltiples opciones para que puedas activar tu servicio sin complicaciones.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-zinc-200">PayPal</span>
+            <span class="rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-zinc-200">Binance Pay</span>
+            <span class="rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-zinc-200">Pago Móvil</span>
+            <span class="rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-zinc-200">Zinli</span>
+          </div>
+        </div>
+        <div class="glass rounded-3xl p-6 space-y-3">
+          <h3 class="text-xl font-extrabold text-white">Preguntas frecuentes</h3>
+          <div class="space-y-2 text-sm">
+            <p class="text-zinc-300"><strong class="text-white">¿Incluye Anti-DDoS?</strong> Sí, todos nuestros planes incluyen protección Anti-DDoS.</p>
+            <p class="text-zinc-300"><strong class="text-white">¿Puedo mejorar mi plan luego?</strong> Sí, puedes subir de plan en cualquier momento sin perder tus archivos.</p>
+            <p class="text-zinc-300"><strong class="text-white">¿Cómo pido soporte?</strong> Directamente en nuestro servidor oficial de Discord abriendo un ticket.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Final -->
+      <div class="glass rounded-3xl p-8 text-center space-y-4 border-orange-500/20">
+        <h2 class="text-2xl sm:text-3xl font-black text-white">¿Necesitas un plan personalizado?</h2>
+        <p class="max-w-xl mx-auto text-sm text-zinc-400">Abre un ticket en nuestro Discord y te armamos una configuración exacta para tu proyecto.</p>
+        <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="inline-block rounded-xl bg-orange-500 px-6 py-3 text-sm font-extrabold text-zinc-950 hover:bg-orange-400 transition">
+          Ir a Discord
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN DISCORD BOTS ==================== -->
+    <section id="section-bots" class="page-section hidden space-y-8">
+      <button onclick="showSection('inicio')" class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-zinc-900 px-4 py-2 text-xs font-bold text-zinc-300 hover:text-white hover:border-orange-500/40 transition whitespace-nowrap">
+        ← Inicio
+      </button>
+
+      <div class="glass relative overflow-hidden rounded-3xl p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+          <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-indigo-500/20 border border-indigo-500/30 text-indigo-300">
+            <svg class="h-9 w-9" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-indigo-400">Hosting 24/7</p>
+            <h2 class="text-3xl font-black text-white">Discord Bot Hosting</h2>
+            <p class="mt-1 text-sm text-zinc-400">Compatible con Node.js, Python y Java. Incluye bases de datos MySQL y protección Anti-DDoS.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="grid-bots" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"></div>
+    </section>
+
+    <!-- ==================== SECCIÓN SA-MP ==================== -->
+    <section id="section-samp" class="page-section hidden space-y-8">
+      <button onclick="showSection('inicio')" class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-zinc-900 px-4 py-2 text-xs font-bold text-zinc-300 hover:text-white hover:border-orange-500/40 transition whitespace-nowrap">
+        ← Inicio
+      </button>
+
+      <div class="glass rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-5">
+        <div class="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-orange-500/30 bg-zinc-900">
+          <img
+            src="https://cdn.discordapp.com/attachments/1280599631285190818/1586276162609618964/Gemini_Generated_Image_575f2ca912273f2a.jpg?ex=6b30b64c&is=6b2f64cc&hm=44e09dbe0d3473c39a87a4b69e12df292f23e841462925acf74d3e84b3f60dd3&"
+            alt="Logo SA-MP"
+            class="h-full w-full object-cover"
+            onerror="handleMediaFallback(this)"
+          />
+          <div class="media-fallback hidden absolute inset-0 flex items-center justify-center bg-orange-500/15 text-xs font-black text-orange-300">SA-MP</div>
+        </div>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-orange-400">Servidores multijugador</p>
+          <h2 class="text-3xl font-black text-white">SA-MP Hosting</h2>
+          <p class="mt-1 text-sm text-zinc-400">Rendimiento estable para Roleplay, Freeroam o Deathmatch con protección Anti-DDoS incluida.</p>
+        </div>
+      </div>
+
+      <div id="grid-samp" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"></div>
+    </section>
+
+    <!-- ==================== SECCIÓN MINECRAFT ==================== -->
+    <section id="section-minecraft" class="page-section hidden space-y-8">
+      <button onclick="showSection('inicio')" class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-zinc-900 px-4 py-2 text-xs font-bold text-zinc-300 hover:text-white hover:border-orange-500/40 transition whitespace-nowrap">
+        ← Inicio
+      </button>
+
+      <div class="glass rounded-3xl p-6 sm:p-8">
+        <p class="text-xs font-bold uppercase tracking-widest text-emerald-400">Java & Bedrock</p>
+        <h2 class="text-3xl font-black text-white">Minecraft Hosting</h2>
+        <p class="mt-1 text-sm text-zinc-400">Ideal para Survival, SMP, Plugins y Mods con memoria DDR5 y almacenamiento NVMe.</p>
+      </div>
+
+      <div id="grid-minecraft" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+  </main>
+
+  <!-- Modal de compra -->
+  <div id="buyModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="glass w-full max-w-md rounded-3xl p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-orange-400">Solicitud de compra</p>
+          <h3 id="modalTitle" class="text-xl font-black text-white">Plan</h3>
+        </div>
+        <button onclick="closeBuyModal()" class="rounded-lg bg-white/5 px-2.5 py-1 text-zinc-400 hover:text-white hover:bg-white/10 transition">✕</button>
+      </div>
+
+      <p class="text-sm text-zinc-400">Copia este mensaje y pégalo en un ticket dentro de nuestro Discord oficial:</p>
+
+      <textarea id="modalMessage" readonly rows="4" class="w-full rounded-xl border border-white/10 bg-zinc-950 p-3 text-sm text-zinc-100 focus:border-orange-500 focus:outline-none"></textarea>
+
+      <p id="copyFeedback" class="hidden text-xs font-semibold text-emerald-400">✓ Mensaje copiado al portapapeles.</p>
+
+      <div class="flex gap-3">
+        <button onclick="copyModalMessage()" class="flex-1 rounded-xl bg-orange-500 px-4 py-2.5 text-sm font-bold text-zinc-950 hover:bg-orange-400 transition whitespace-nowrap">
+          Copiar
+        </button>
+        <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-white/10 bg-zinc-900 px-4 py-2.5 text-sm font-bold text-white hover:border-orange-500/40 transition whitespace-nowrap">
+          Discord
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-16 border-t border-white/10 bg-zinc-950/90">
+    <div class="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl border border-orange-500/30 bg-zinc-900">
+          <img
+            src="https://cdn.discordapp.com/attachments/1280599631285190818/1586276162609618964/Gemini_Generated_Image_575f2ca912273f2a.jpg?ex=6b30b64c&is=6b2f64cc&hm=44e09dbe0d3473c39a87a4b69e12df292f23e841462925acf74d3e84b3f60dd3&"
+            alt="FlarexHosting"
+            class="logo-img h-full w-full object-cover"
+            onerror="handleLogoFallback(this)"
+          />
+          <svg class="logo-fallback hidden h-5 w-5 text-orange-400" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.5 2C11.2 5.2 9 7.3 9 10.6c0 1.9 1.2 3.4 3 3.4 2.1 0 3.5-1.7 3.5-4 0-1.2-.3-2.5-.9-3.7 2.2 1.8 3.9 4.5 3.9 7.5 0 4.5-3.4 8.2-7.5 8.2S3.5 18.3 3.5 13.8C3.5 8.7 7.6 5.1 12.5 2z" />
+          </svg>
+        </div>
+        <div>
+          <p class="text-sm font-black text-white">FlarexHosting</p>
+          <p class="text-xs text-zinc-500">© 2026 Todos los derechos reservados.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-4 text-xs font-semibold text-zinc-400">
+        <button onclick="showSection('inicio')" class="hover:text-orange-400 transition">Inicio</button>
+        <button onclick="showSection('bots')" class="hover:text-orange-400 transition">Discord Bots</button>
+        <button onclick="showSection('samp')" class="hover:text-orange-400 transition">SA-MP</button>
+        <button onclick="showSection('minecraft')" class="hover:text-orange-400 transition">Minecraft</button>
+        <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="hover:text-orange-400 transition">Discord Oficial</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lógica de la página -->
+  <script>
+    const PLANS = {
+      bots: [
+        { name: 'Mini', price: '$1.00 /mes', ram: '256 MB DDR5', cpu: '25% (1 vCore)', disk: '2 GB NVMe', db: '1 MySQL', featured: false },
+        { name: 'Starter', price: '$1.50 /mes', ram: '512 MB DDR5', cpu: '50% (1 vCore)', disk: '5 GB NVMe', db: '1 MySQL', featured: false },
+        { name: 'Basic', price: '$2.50 /mes', ram: '1 GB DDR5', cpu: '100% (1 vCore)', disk: '10 GB NVMe', db: '2 MySQL', featured: true },
+        { name: 'Plus', price: '$4.50 /mes', ram: '2 GB DDR5', cpu: '150% (2 vCores)', disk: '20 GB NVMe', db: '3 MySQL', featured: false },
+      ],
+      samp: [
+        { name: 'Starter', price: '$1.00 /mes', slots: '50 Jugadores', ram: '512 MB DDR5', cpu: '50% (1 vCore)', disk: '10 GB NVMe', featured: false },
+        { name: 'Basic', price: '$2.00 /mes', slots: '100 Jugadores', ram: '1 GB DDR5', cpu: '100% (1 vCore)', disk: '20 GB NVMe', featured: false },
+        { name: 'Plus', price: '$3.50 /mes', slots: '250 Jugadores', ram: '2 GB DDR5', cpu: '150% (2 vCores)', disk: '35 GB NVMe', featured: true },
+        { name: 'Pro', price: '$5.50 /mes', slots: '500 Jugadores', ram: '4 GB DDR5', cpu: '200% (2 vCores)', disk: '50 GB NVMe', featured: false },
+      ],
+      minecraft: [
+        { name: 'Starter', price: '$1.50 /mes', ram: '1 GB DDR5', cpu: '100% (1 vCore)', disk: '15 GB NVMe', featured: false },
+        { name: 'Basic', price: '$3.00 /mes', ram: '2 GB DDR5', cpu: '100% (1 vCore)', disk: '30 GB NVMe', featured: false },
+        { name: 'Plus', price: '$6.00 /mes', ram: '4 GB DDR5', cpu: '200% (2 vCores)', disk: '60 GB NVMe', featured: true },
+        { name: 'Pro', price: '$9.00 /mes', ram: '6 GB DDR5', cpu: '300% (3 vCores)', disk: '100 GB NVMe', featured: false },
+        { name: 'Ultra', price: '$12.00 /mes', ram: '8 GB DDR5', cpu: '300% (3 vCores)', disk: '140 GB NVMe', badge: 'Stock limitado', featured: false },
+        { name: 'Extreme', price: '$15.00 /mes', ram: '10 GB DDR5', cpu: '300% (3 vCores)', disk: '180 GB NVMe', badge: 'Máximo', featured: false },
+      ],
+    };
+
+    function renderPlans() {
+      const botsGrid = document.getElementById('grid-bots');
+      if (botsGrid) {
+        botsGrid.innerHTML = PLANS.bots.map((p) => `
+          <article class="plan-card ${p.featured ? 'plan-card-featured' : ''} rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-lg font-extrabold text-white">${p.name}</h3>
+                ${p.featured ? '<span class="rounded-full bg-orange-500/20 px-2.5 py-0.5 text-[11px] font-bold text-orange-300">Popular</span>' : ''}
+              </div>
+              <p class="mt-2 text-2xl font-black text-orange-400">${p.price}</p>
+              <ul class="mt-4 space-y-2 text-sm text-zinc-300">
+                <li>💾 RAM: <strong class="text-white">${p.ram}</strong></li>
+                <li>⚙️ CPU: <strong class="text-white">${p.cpu}</strong></li>
+                <li>💿 Disco: <strong class="text-white">${p.disk}</strong></li>
+                <li>🗄️ DB: <strong class="text-white">${p.db}</strong></li>
+              </ul>
+            </div>
+            <button onclick="openBuyModal('Discord Bot', '${p.name}', '${p.price}', '${p.ram} • ${p.cpu} • ${p.disk}')" class="mt-6 w-full rounded-xl bg-orange-500 px-4 py-2.5 text-sm font-bold text-zinc-950 hover:bg-orange-400 transition">
+              Comprar
+            </button>
+          </article>
+        `).join('');
+      }
+
+      const sampGrid = document.getElementById('grid-samp');
+      if (sampGrid) {
+        sampGrid.innerHTML = PLANS.samp.map((p) => `
+          <article class="plan-card ${p.featured ? 'plan-card-featured' : ''} rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-lg font-extrabold text-white">${p.name}</h3>
+                ${p.featured ? '<span class="rounded-full bg-orange-500/20 px-2.5 py-0.5 text-[11px] font-bold text-orange-300">Popular</span>' : ''}
+              </div>
+              <p class="mt-2 text-2xl font-black text-orange-400">${p.price}</p>
+              <ul class="mt-4 space-y-2 text-sm text-zinc-300">
+                <li>👥 Slots: <strong class="text-white">${p.slots}</strong></li>
+                <li>💾 RAM: <strong class="text-white">${p.ram}</strong></li>
+                <li>⚙️ CPU: <strong class="text-white">${p.cpu}</strong></li>
+                <li>💿 Disco: <strong class="text-white">${p.disk}</strong></li>
+              </ul>
+            </div>
+            <button onclick="openBuyModal('SA-MP', '${p.name}', '${p.price}', '${p.slots} • ${p.ram} • ${p.disk}')" class="mt-6 w-full rounded-xl bg-orange-500 px-4 py-2.5 text-sm font-bold text-zinc-950 hover:bg-orange-400 transition">
+              Comprar
+            </button>
+          </article>
+        `).join('');
+      }
+
+      const mcGrid = document.getElementById('grid-minecraft');
+      if (mcGrid) {
+        mcGrid.innerHTML = PLANS.minecraft.map((p) => `
+          <article class="plan-card ${p.featured ? 'plan-card-featured' : ''} rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-lg font-extrabold text-white">${p.name}</h3>
+                ${p.badge ? `<span class="rounded-full bg-orange-500/20 px-2.5 py-0.5 text-[11px] font-bold text-orange-300">${p.badge}</span>` : (p.featured ? '<span class="rounded-full bg-orange-500/20 px-2.5 py-0.5 text-[11px] font-bold text-orange-300">Popular</span>' : '')}
+              </div>
+              <p class="mt-2 text-2xl font-black text-orange-400">${p.price}</p>
+              <ul class="mt-4 space-y-2 text-sm text-zinc-300">
+                <li>💾 RAM: <strong class="text-white">${p.ram}</strong></li>
+                <li>⚙️ CPU: <strong class="text-white">${p.cpu}</strong></li>
+                <li>💿 Disco: <strong class="text-white">${p.disk}</strong></li>
+              </ul>
+            </div>
+            <button onclick="openBuyModal('Minecraft', '${p.name}', '${p.price}', '${p.ram} • ${p.cpu} • ${p.disk}')" class="mt-6 w-full rounded-xl bg-orange-500 px-4 py-2.5 text-sm font-bold text-zinc-950 hover:bg-orange-400 transition">
+              Comprar
+            </button>
+          </article>
+        `).join('');
+      }
+    }
+
+    function openBuyModal(service, planName, price, specs) {
+      const modal = document.getElementById('buyModal');
+      const title = document.getElementById('modalTitle');
+      const textarea = document.getElementById('modalMessage');
+      const feedback = document.getElementById('copyFeedback');
+      if (title) title.textContent = `${service} • ${planName}`;
+      if (textarea) {
+        textarea.value = `Hola, quiero Comprar el plan ${planName} de ${service} (${price}) - ${specs}.`;
+      }
+      if (feedback) feedback.classList.add('hidden');
+      modal?.classList.remove('hidden');
+      modal?.classList.add('flex');
+    }
+
+    function showSection(name) {
+      document.querySelectorAll('.page-section').forEach((sec) => sec.classList.add('hidden'));
+      const target = document.getElementById(`section-${name}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const active = btn.dataset.nav === name;
+        btn.classList.toggle('bg-orange-500', active);
+        btn.classList.toggle('text-zinc-950', active);
+        btn.classList.toggle('font-bold', active);
+        btn.classList.toggle('text-zinc-300', !active);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('mobileMenuBtn');
+      const openIcon = document.getElementById('menuIconOpen');
+      const closeIcon = document.getElementById('menuIconClose');
+      if (!menu) return;
+      const isHidden = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !isHidden);
+      openIcon?.classList.toggle('hidden', isHidden);
+      closeIcon?.classList.toggle('hidden', !isHidden);
+      btn?.setAttribute('aria-expanded', String(isHidden));
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.getElementById('mobileMenuBtn');
+      const openIcon = document.getElementById('menuIconOpen');
+      const closeIcon = document.getElementById('menuIconClose');
+      if (!menu) return;
+      menu.classList.add('hidden');
+      openIcon?.classList.remove('hidden');
+      closeIcon?.classList.add('hidden');
+      btn?.setAttribute('aria-expanded', 'false');
+    }
+
+    function closeBuyModal() {
+      const modal = document.getElementById('buyModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyModalMessage() {
+      const textarea = document.getElementById('modalMessage');
+      const feedback = document.getElementById('copyFeedback');
+      if (!textarea) return;
+      textarea.select();
+      document.execCommand('copy');
+      feedback.classList.remove('hidden');
+    }
+
+    document.getElementById('buyModal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'buyModal') closeBuyModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeBuyModal();
+    });
+
+    renderPlans();
+    showSection('inicio');
+    document.querySelectorAll('img.logo-img').forEach((imgEl) => {
+      imgEl.addEventListener('load', () => {
+        if (imgEl.naturalWidth > 0) {
+          imgEl.classList.remove('hidden');
+          const svgEl = imgEl.parentElement ? imgEl.parentElement.querySelector('.logo-fallback') : null;
+          if (svgEl) svgEl.classList.add('hidden');
+        }
+      });
+    });
+    window.addEventListener('load', window.verifyMediaAssets);
+    setTimeout(window.verifyMediaAssets, 400);
+  </script>
+</body>
+</html>
